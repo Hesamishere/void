@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VOID</title>
+  <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="#" aria-label="VOID home">
+      <img src="assets/icons/logo.svg" alt="" width="24" height="24">
+      <span>VOID</span>
+    </a>
+    <div class="header-actions">
+      <button class="icon-btn" id="search-btn" aria-label="Search" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <div class="popover-wrap">
+        <button class="icon-btn" id="settings-btn" aria-label="Settings" aria-expanded="false" aria-controls="settings-panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+        </button>
+        <div class="popover" id="settings-panel" hidden>
+          <p class="popover-title">Settings</p>
+          <div class="field">
+            <span>Theme</span>
+            <div class="segmented" role="group" aria-label="Theme">
+              <button type="button" data-theme-choice="dark" aria-pressed="true">Dark</button>
+              <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+            </div>
+          </div>
+          <section class="settings-section" aria-labelledby="manage-widgets-title">
+            <h3 class="section-title" id="manage-widgets-title">Manage Widgets</h3>
+            <ul class="switch-list" id="widget-toggles"></ul>
+          </section>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="welcome" aria-labelledby="greeting">
+      <div>
+        <h1 id="greeting">Good morning</h1>
+        <p class="muted" id="today-date">Monday, January 1</p>
+      </div>
+      <p class="welcome-clock" id="welcome-clock" aria-label="Current time">00:00</p>
+    </section>
+
+    <section class="dashboard" id="dashboard" aria-label="Dashboard">
+      <article class="widget" data-widget="clock">
+        <header class="widget-head"><h2>Clock &amp; Date</h2></header>
+        <div class="widget-body center"><p class="big">--:--</p><p class="muted small">Local time</p></div>
+      </article>
+
+      <article class="widget" data-widget="notes">
+        <header class="widget-head"><h2>Quick Notes</h2></header>
+        <div class="widget-body">
+          <form class="note-form">
+            <textarea class="note-input" rows="2" maxlength="2000" placeholder="Write a note…" aria-label="New note"></textarea>
+            <button class="primary-btn" type="submit" disabled>Add note</button>
+          </form>
+          <p class="note-status muted small" role="status" hidden></p>
+          <div class="note-scroll">
+            <ul class="note-list" aria-label="Saved notes"></ul>
+            <div class="note-empty" hidden>
+              <p>No notes yet</p>
+              <p class="muted small">Write your first note above.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="widget" data-widget="pomodoro">
+        <header class="widget-head"><h2>Pomodoro</h2></header>
+        <div class="widget-body center"><p class="big">25:00</p><button class="primary-btn" type="button">Start focus</button></div>
+      </article>
+
+      <article class="widget" data-widget="calendar">
+        <header class="widget-head"><h2>Calendar</h2></header>
+        <div class="widget-body"><p class="muted small">Loading calendar…</p></div>
+      </article>
+
+      <article class="widget" data-widget="calculator">
+        <header class="widget-head"><h2>Calculator</h2></header>
+        <div class="widget-body"><div class="calc-display">0</div><div class="calc-keys"></div></div>
+      </article>
+
+      <article class="widget" data-widget="quick-links">
+        <header class="widget-head"><h2>Quick Links</h2></header>
+        <div class="widget-body"><p class="muted small">Your saved shortcuts will appear here.</p></div>
+      </article>
+
+      <article class="widget" data-widget="music-player">
+        <header class="widget-head"><h2>Music Player</h2></header>
+        <div class="widget-body"><p class="muted small">Choose an audio file from your device.</p></div>
+      </article>
+
+      <p class="dashboard-empty" id="dashboard-empty" hidden>All widgets are hidden. Turn them on in Settings.</p>
+    </section>
+  </main>
+
+  <div class="overlay" id="search-overlay" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-label="Search">
+      <input type="search" id="search-input" placeholder="Search VOID" aria-label="Search VOID" autocomplete="off">
+      <p class="muted small">Search is not connected yet.</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="notes.js"></script>
+  <script src="widgets.js"></script>
+</body>
+</html>
